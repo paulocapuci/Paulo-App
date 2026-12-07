@@ -1,5 +1,5 @@
 /* Paulo App · funciona sem internet */
-const V = "pauloapp-v7";
+const V = "pauloapp-v8";
 const CORE = ["./", "./index.html"];
 const LIBS = ["https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
 self.addEventListener("install", e => {
