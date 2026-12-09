@@ -1,7 +1,7 @@
 /* Paulo App · funciona sem internet */
-const V = "pauloapp-v8";
+const V = "pauloapp-v9";
 const CORE = ["./", "./index.html"];
-const LIBS = ["https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
+const LIBS = ["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js", "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
     const c = await caches.open(V);
@@ -42,8 +42,8 @@ self.addEventListener("fetch", e => {
     })());
     return;
   }
-  // fontes e biblioteca do mapa
-  if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname) || url.hostname === "unpkg.com") {
+  // fontes, biblioteca do mapa e leitor de PDF
+  if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname) || url.hostname === "unpkg.com" || url.hostname === "cdnjs.cloudflare.com") {
     e.respondWith((async () => {
       const c = await caches.open(V), hit = await c.match(req.url);
       const net = fetch(req).then(r => { if (r.ok || r.type === "opaque") c.put(req.url, r.clone()); return r; }).catch(() => null);
